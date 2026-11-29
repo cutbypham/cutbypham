@@ -30,160 +30,352 @@ try {
 }
 
 const searchParams = new URLSearchParams(params);
+searchParams.set("api", "1");
 if (!searchParams.has("dnt")) searchParams.set("dnt", "1");
 ---
 
 <lite-vimeo data-id={id} data-params={searchParams.toString()} data-title={title}>
-  {
-    posterSrc && (
-      <img
-        src={posterSrc}
-        alt={title}
-        width="736"
-        height="414"
-        loading="lazy"
-        decoding="async"
-        data-abovethefold="0"
-        class="ltv-poster"
-      />
-    )
-  }
-  <a
-    class="ltv-playbtn"
-    href={`https://vimeo.com/${id}`}
-    aria-label={`Play video: ${title}`}
-  ></a>
+  <div class="ltv-stage">
+    {
+      posterSrc && (
+        <img
+          src={posterSrc}
+          alt={title}
+          width="736"
+          height="414"
+          loading="lazy"
+          decoding="async"
+          data-abovethefold="0"
+          class="ltv-poster"
+        />
+      )
+    }
+    <button
+      type="button"
+      class="ltv-hitarea"
+      aria-label={`Play or pause video: ${title}`}
+    >
+      <span class="ltv-center-btn" aria-hidden="true">
+        <svg class="ltv-icon-play" viewBox="0 0 24 24">
+          <path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86a1 1 0 0 0-1.5.86z" />
+        </svg>
+        <svg class="ltv-icon-pause" viewBox="0 0 24 24">
+          <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+        </svg>
+      </span>
+    </button>
+  </div>
 </lite-vimeo>
 
 <style is:global>
   lite-vimeo {
-    font-size: 10px;
     background-color: #000;
     position: relative;
+    z-index: 20;
     display: block;
     contain: content;
     aspect-ratio: 16 / 9;
     width: 100%;
+    touch-action: manipulation;
   }
 
-  lite-vimeo > .ltv-poster {
+  lite-vimeo > .ltv-stage {
+    position: relative;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    display: block;
   }
 
-  lite-vimeo > iframe {
+  lite-vimeo:fullscreen {
+    width: 100vw;
+    height: 100vh;
+    aspect-ratio: auto;
+    contain: none;
+  }
+
+  /* Auto-rotate 90deg in fullscreen on portrait phone screens if OS orientation lock stays portrait */
+  @media (orientation: portrait) and (max-width: 900px) {
+    lite-vimeo:fullscreen > .ltv-stage {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100vh;
+      height: 100vw;
+      width: 100dvh;
+      height: 100dvw;
+      transform: translate(-50%, -50%) rotate(90deg);
+    }
+  }
+
+  lite-vimeo .ltv-stage > iframe {
     all: unset !important;
     width: 100% !important;
     height: 100% !important;
     position: absolute !important;
     inset: 0 !important;
     border: 0 !important;
+    z-index: 0 !important;
     opacity: 0;
     transition: opacity 0.2s ease;
   }
 
-  lite-vimeo.ltv-ready > iframe,
-  lite-vimeo.ltv-activated > iframe {
+  lite-vimeo.ltv-ready .ltv-stage > iframe,
+  lite-vimeo.ltv-playing .ltv-stage > iframe {
     opacity: 1;
   }
 
-  lite-vimeo > .ltv-playbtn {
+  lite-vimeo .ltv-stage > .ltv-poster {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.2s ease;
+  }
+
+  lite-vimeo.ltv-ready .ltv-stage > .ltv-poster,
+  lite-vimeo.ltv-playing .ltv-stage > .ltv-poster {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Covers the video canvas while leaving the bottom 54px free for Vimeo's timeline/volume bar when active */
+  lite-vimeo .ltv-stage > .ltv-hitarea {
     position: absolute;
     inset: 0;
+    z-index: 2;
     width: 100%;
     height: 100%;
     background: transparent;
-    outline: 0;
     border: 0;
+    outline: 0;
     cursor: pointer;
-    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  lite-vimeo > .ltv-playbtn::before {
-    width: 6.5em;
-    height: 4em;
-    background: rgba(23, 35, 34, 0.75);
-    opacity: 0.85;
-    border-radius: 0.4rem;
-    transition: background-color 0.2s cubic-bezier(0, 0, 0.2, 1),
-      opacity 0.2s cubic-bezier(0, 0, 0.2, 1);
+  lite-vimeo.ltv-ready .ltv-stage > .ltv-hitarea,
+  lite-vimeo.ltv-playing .ltv-stage > .ltv-hitarea {
+    height: calc(100% - 54px);
   }
 
-  lite-vimeo > .ltv-playbtn:focus-visible::before {
-    outline: 2px dashed #fff;
-    outline-offset: 2px;
-  }
-
-  lite-vimeo:hover > .ltv-playbtn::before {
-    background-color: #00adef;
-    opacity: 1;
-  }
-
-  lite-vimeo > .ltv-playbtn::after {
-    border-style: solid;
-    border-width: 1em 0 1em 1.7em;
-    border-color: transparent transparent transparent #fff;
-  }
-
-  lite-vimeo > .ltv-playbtn::before,
-  lite-vimeo > .ltv-playbtn::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate3d(-50%, -50%, 0);
-  }
-
-  lite-vimeo.ltv-ready > .ltv-poster,
-  lite-vimeo.ltv-ready > .ltv-playbtn,
-  lite-vimeo.ltv-activated > .ltv-poster,
-  lite-vimeo.ltv-activated > .ltv-playbtn {
-    opacity: 0;
+  lite-vimeo .ltv-hitarea > .ltv-center-btn {
+    width: 68px;
+    height: 68px;
+    border-radius: 9999px;
+    background: rgba(20, 24, 28, 0.78);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     pointer-events: none;
+    transition: transform 0.18s cubic-bezier(0, 0, 0.2, 1),
+      background-color 0.18s cubic-bezier(0, 0, 0.2, 1),
+      opacity 0.18s ease;
+  }
+
+  lite-vimeo:not(.ltv-started) .ltv-hitarea:hover > .ltv-center-btn {
+    background: #16a34a;
+    transform: scale(1.08);
+  }
+
+  lite-vimeo .ltv-hitarea:focus-visible > .ltv-center-btn {
+    outline: 2px dashed #fff;
+    outline-offset: 3px;
+  }
+
+  lite-vimeo .ltv-center-btn > svg {
+    width: 30px;
+    height: 30px;
+    fill: #fff;
+  }
+
+  lite-vimeo .ltv-icon-pause {
+    display: none;
+  }
+
+  lite-vimeo.ltv-show-pause .ltv-icon-play {
+    display: none;
+  }
+
+  lite-vimeo.ltv-show-pause .ltv-icon-pause {
+    display: block;
+  }
+
+  /* Once playback has started, keep the center button hidden except during the short play/pause pop animation */
+  lite-vimeo.ltv-started .ltv-hitarea > .ltv-center-btn {
+    opacity: 0;
+  }
+
+  lite-vimeo.ltv-started.ltv-flash .ltv-hitarea > .ltv-center-btn {
+    animation: ltv-youtube-pop 0.52s cubic-bezier(0, 0, 0.2, 1) forwards;
+  }
+
+  @keyframes ltv-youtube-pop {
+    0% {
+      opacity: 0.95;
+      transform: scale(0.75);
+    }
+    40% {
+      opacity: 0.9;
+      transform: scale(1.08);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.35);
+    }
   }
 </style>
 
 <script>
   class LiteVimeo extends HTMLElement {
     static preconnected = false;
+    private static instances = new Set<LiteVimeo>();
     private observer?: IntersectionObserver;
+    private iframeEl?: HTMLIFrameElement;
+    private stageEl?: HTMLElement | null;
+    private playerReady = false;
+    private pendingPlay = false;
+    private isPlaying = false;
+    private inContainerFs = false;
+    private exitingFs = false;
+    private singleTapTimer?: number;
+    private lastTapTime = 0;
+
+    private boundOnMessage = (e: MessageEvent) => this.onVimeoMessage(e);
+    private boundOnFsChange = () => {
+      if (this.exitingFs) return;
+
+      // If Vimeo's own fullscreen button was clicked while our container was already fullscreen, exit completely
+      if (this.inContainerFs && document.fullscreenElement === this.iframeEl) {
+        void this.exitAllFullscreen();
+        return;
+      }
+
+      this.inContainerFs = document.fullscreenElement === this;
+
+      if (!document.fullscreenElement) {
+        (
+          screen.orientation as ScreenOrientation & { unlock?: () => void }
+        )?.unlock?.();
+      }
+    };
 
     connectedCallback() {
+      LiteVimeo.instances.add(this);
+      this.stageEl = this.querySelector<HTMLElement>(".ltv-stage");
+      window.addEventListener("message", this.boundOnMessage);
+      document.addEventListener("fullscreenchange", this.boundOnFsChange);
+
       this.addEventListener("pointerover", LiteVimeo.warmConnections, {
         once: true,
       });
 
-      const playLink = this.querySelector<HTMLAnchorElement>("a.ltv-playbtn");
-      if (playLink) {
-        const playBtn = document.createElement("button");
-        playBtn.type = "button";
-        playBtn.className = playLink.className;
-        playBtn.setAttribute(
-          "aria-label",
-          playLink.getAttribute("aria-label") || "Play video"
-        );
-        playLink.replaceWith(playBtn);
-      }
+      const hitArea = this.querySelector<HTMLButtonElement>("button.ltv-hitarea");
+      hitArea?.addEventListener("click", e => this.handleHitAreaClick(e));
 
-      this.addEventListener("click", e => this.playImmediately(e));
       this.scheduleLazyPlayer();
     }
 
     disconnectedCallback() {
+      LiteVimeo.instances.delete(this);
       this.observer?.disconnect();
+      clearTimeout(this.singleTapTimer);
+      window.removeEventListener("message", this.boundOnMessage);
+      document.removeEventListener("fullscreenchange", this.boundOnFsChange);
+    }
+
+    private static pauseOthers(active: LiteVimeo) {
+      for (const inst of LiteVimeo.instances) {
+        if (inst !== active) {
+          inst.pendingPlay = false;
+          if (inst.isPlaying) {
+            inst.isPlaying = false;
+            inst.classList.remove("ltv-playing");
+          }
+          inst.sendVimeoCommand("pause");
+        }
+      }
+    }
+
+    private triggerFlash(showPauseIcon: boolean) {
+      this.classList.add("ltv-started");
+      this.classList.toggle("ltv-show-pause", showPauseIcon);
+      this.classList.remove("ltv-flash");
+      void this.offsetWidth;
+      this.classList.add("ltv-flash");
+    }
+
+    private sendVimeoCommand(method: string, value?: string) {
+      if (!this.iframeEl?.contentWindow) return;
+      const payload = value !== undefined ? { method, value } : { method };
+      this.iframeEl.contentWindow.postMessage(
+        JSON.stringify(payload),
+        "https://player.vimeo.com"
+      );
+    }
+
+    private onVimeoMessage(e: MessageEvent) {
+      if (
+        !e.origin.includes("vimeo.com") ||
+        !this.iframeEl ||
+        e.source !== this.iframeEl.contentWindow
+      ) {
+        return;
+      }
+
+      try {
+        const data = typeof e.data === "string" ? JSON.parse(e.data) : e.data;
+        if (data?.event === "ready") {
+          this.playerReady = true;
+          this.sendVimeoCommand("addEventListener", "play");
+          this.sendVimeoCommand("addEventListener", "pause");
+          this.sendVimeoCommand("addEventListener", "ended");
+          this.sendVimeoCommand("addEventListener", "fullscreenchange");
+          if (this.pendingPlay) {
+            this.pendingPlay = false;
+            this.sendVimeoCommand("play");
+          }
+        } else if (data?.event === "fullscreenchange") {
+          if (this.inContainerFs && !this.exitingFs) {
+            void this.exitAllFullscreen();
+          }
+        } else if (data?.event === "play") {
+          LiteVimeo.pauseOthers(this);
+          if (!this.isPlaying) {
+            this.isPlaying = true;
+            this.classList.add("ltv-playing");
+            this.triggerFlash(false);
+          }
+        } else if (data?.event === "pause") {
+          if (this.isPlaying) {
+            this.isPlaying = false;
+            this.classList.remove("ltv-playing");
+            this.triggerFlash(true);
+          }
+        } else if (data?.event === "ended") {
+          this.isPlaying = false;
+          this.classList.remove(
+            "ltv-playing",
+            "ltv-started",
+            "ltv-flash",
+            "ltv-show-pause"
+          );
+        }
+      } catch {
+        // Ignore non-JSON messages
+      }
     }
 
     private scheduleLazyPlayer() {
       const observeWhenIdle = () => {
         const startObserving = () => {
-          if (
-            this.classList.contains("ltv-activated") ||
-            this.classList.contains("ltv-ready")
-          ) {
-            return;
-          }
+          if (this.iframeEl) return;
           this.observer = new IntersectionObserver(
             entries => {
               if (entries.some(entry => entry.isIntersecting)) {
@@ -241,39 +433,131 @@ if (!searchParams.has("dnt")) searchParams.set("dnt", "1");
     }
 
     private preloadIframe() {
-      if (
-        this.classList.contains("ltv-warming") ||
-        this.classList.contains("ltv-activated")
-      ) {
-        return;
-      }
+      if (this.iframeEl) return;
       LiteVimeo.warmConnections();
-      this.classList.add("ltv-warming");
       const iframeEl = this.createIframe(false);
       iframeEl.addEventListener(
         "load",
         () => {
-          if (!this.classList.contains("ltv-activated")) {
-            this.classList.add("ltv-ready");
-          }
+          this.classList.add("ltv-ready");
+          this.sendVimeoCommand("ping");
         },
         { once: true }
       );
-      this.append(iframeEl);
+      this.iframeEl = iframeEl;
+      (this.stageEl || this).append(iframeEl);
     }
 
-    private playImmediately(e: Event) {
-      if (
-        this.classList.contains("ltv-ready") ||
-        this.classList.contains("ltv-activated")
-      ) {
+    private enterContainerFullscreen() {
+      if (document.fullscreenElement) return;
+      const fsFn =
+        this.requestFullscreen ||
+        (
+          this as HTMLElement & {
+            webkitRequestFullscreen?: () => Promise<void>;
+          }
+        ).webkitRequestFullscreen;
+
+      if (fsFn) {
+        Promise.resolve(fsFn.call(this))
+          .then(() => {
+            this.inContainerFs = document.fullscreenElement === this;
+            if (window.innerWidth < 900) {
+              const orientationApi = screen.orientation as ScreenOrientation & {
+                lock?: (orientation: string) => Promise<void>;
+              };
+              orientationApi?.lock?.("landscape")?.catch?.(() => {});
+            }
+          })
+          .catch(() => {});
+      } else {
+        this.sendVimeoCommand("requestFullscreen");
+      }
+    }
+
+    private async exitAllFullscreen() {
+      if (this.exitingFs) return;
+      this.exitingFs = true;
+      this.inContainerFs = false;
+      this.sendVimeoCommand("exitFullscreen");
+
+      try {
+        while (document.fullscreenElement) {
+          await document.exitFullscreen();
+        }
+      } catch {
+        // Ignore if already exited
+      } finally {
+        (
+          screen.orientation as ScreenOrientation & { unlock?: () => void }
+        )?.unlock?.();
+        this.exitingFs = false;
+      }
+    }
+
+    private handleHitAreaClick(e: Event) {
+      e.preventDefault();
+
+      // While in fullscreen, support double-click / double-tap to exit fullscreen cleanly
+      if (document.fullscreenElement) {
+        const now = performance.now();
+        if (now - this.lastTapTime < 280) {
+          this.lastTapTime = 0;
+          clearTimeout(this.singleTapTimer);
+          this.singleTapTimer = undefined;
+          void this.exitAllFullscreen();
+          return;
+        }
+
+        this.lastTapTime = now;
+        clearTimeout(this.singleTapTimer);
+        this.singleTapTimer = window.setTimeout(() => {
+          this.singleTapTimer = undefined;
+          this.togglePlayPause();
+        }, 240);
         return;
       }
-      e.preventDefault();
+
+      this.togglePlayPause();
+    }
+
+    private togglePlayPause() {
       this.observer?.disconnect();
-      this.querySelector("iframe")?.remove();
-      this.classList.add("ltv-activated");
-      this.append(this.createIframe(true));
+
+      if (this.isPlaying) {
+        this.isPlaying = false;
+        this.classList.remove("ltv-playing");
+        this.triggerFlash(true);
+        this.sendVimeoCommand("pause");
+        return;
+      }
+
+      LiteVimeo.pauseOthers(this);
+      this.isPlaying = true;
+      this.classList.add("ltv-playing");
+      this.triggerFlash(false);
+      this.enterContainerFullscreen();
+
+      if (this.iframeEl) {
+        this.sendVimeoCommand("play");
+        if (!this.playerReady) {
+          this.pendingPlay = true;
+          this.sendVimeoCommand("ping");
+        }
+        return;
+      }
+
+      const iframeEl = this.createIframe(true);
+      iframeEl.addEventListener(
+        "load",
+        () => {
+          this.classList.add("ltv-ready");
+          this.sendVimeoCommand("ping");
+        },
+        { once: true }
+      );
+      this.iframeEl = iframeEl;
+      (this.stageEl || this).append(iframeEl);
     }
   }
 

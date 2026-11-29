@@ -29,8 +29,17 @@
   font-style: normal;
   font-weight: 300 800;
   font-display: swap;
+  src: url("/fonts/shantell-sans-ascii.woff2") format("woff2");
+  unicode-range: U+0020-007E;
+}
+
+@font-face {
+  font-family: "Shantell Sans";
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
   src: url("/fonts/shantell-sans-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+  unicode-range: U+00A0-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
     U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
     U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -88,29 +97,6 @@
   svg.icon-tabler {
     @apply inline-block h-6 w-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110;
   }
-  .prose {
-    @apply prose-headings:!mb-3 prose-headings:!text-skin-base prose-h3:italic prose-p:!text-skin-base prose-a:!text-skin-base prose-a:!decoration-dashed prose-a:underline-offset-8 hover:prose-a:text-skin-accent prose-blockquote:!border-l-skin-accent/50 prose-blockquote:opacity-80 prose-figcaption:!text-skin-base prose-figcaption:opacity-70 prose-strong:!text-skin-base prose-code:rounded prose-code:bg-skin-card/75 prose-code:p-1 prose-code:before:!content-none prose-code:after:!content-none prose-ol:!text-skin-base prose-ul:overflow-x-clip prose-ul:!text-skin-base prose-li:marker:!text-skin-accent prose-table:text-skin-base prose-th:border prose-th:border-skin-line prose-td:border prose-td:border-skin-line prose-img:!my-2 prose-img:mx-auto prose-img:border-2 prose-img:border-skin-line prose-hr:!border-skin-line;
-  }
-  .prose a {
-    @apply break-words hover:!text-skin-accent;
-  }
-  .prose thead th:first-child,
-  tbody td:first-child,
-  tfoot td:first-child {
-    padding-left: 0.5714286em;
-  }
-  .prose h2#table-of-contents {
-    @apply mb-2;
-  }
-  .prose details {
-    @apply inline-block cursor-pointer select-none text-skin-base;
-  }
-  .prose summary {
-    @apply focus-outline;
-  }
-  .prose h2#table-of-contents + p {
-    @apply hidden;
-  }
 
   /* ===== scrollbar ===== */
   html {
@@ -148,6 +134,63 @@
 }
 
 @layer components {
+  #film-grain {
+    position: fixed;
+    inset: -50%;
+    width: 200%;
+    height: 200%;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0.16;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n' x='0%25' y='0%25' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0.22'/%3E%3CfeGaussianBlur stdDeviation='0.48'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.2' intercept='-0.6'/%3E%3CfeFuncG type='linear' slope='2.2' intercept='-0.6'/%3E%3CfeFuncB type='linear' slope='2.2' intercept='-0.6'/%3E%3CfeFuncA type='discrete' tableValues='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 240px 240px;
+    will-change: transform;
+    animation: film-grain-jitter 0.5s steps(1) infinite;
+  }
+  html[data-theme="dark"] #film-grain {
+    opacity: 0.095;
+  }
+
+  @keyframes film-grain-jitter {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    8.33% {
+      transform: translate3d(-37px, -61px, 0);
+    }
+    16.66% {
+      transform: translate3d(53px, -29px, 0);
+    }
+    25% {
+      transform: translate3d(-71px, 43px, 0);
+    }
+    33.33% {
+      transform: translate3d(29px, 79px, 0);
+    }
+    41.66% {
+      transform: translate3d(-89px, -19px, 0);
+    }
+    50% {
+      transform: translate3d(67px, 59px, 0);
+    }
+    58.33% {
+      transform: translate3d(-23px, 83px, 0);
+    }
+    66.66% {
+      transform: translate3d(83px, -53px, 0);
+    }
+    75% {
+      transform: translate3d(-59px, -79px, 0);
+    }
+    83.33% {
+      transform: translate3d(41px, -89px, 0);
+    }
+    91.66% {
+      transform: translate3d(-79px, 31px, 0);
+    }
+  }
   .display-none {
     @apply hidden;
   }

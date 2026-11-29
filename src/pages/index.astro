@@ -2,12 +2,12 @@
 import Layout from "@layouts/Layout.astro";
 import LiteVimeo from "@components/LiteVimeo.astro";
 
-import { Image } from "astro:assets";
+import { Image, Picture } from "astro:assets";
 import thuanFace from "@assets/images/new-profile.png";
 import editLikeYouGiveAF from "@assets/images/af.png";
 
 const vimeoParams =
-  "badge=0&autopause=0&portrait=false&title=false&byline=false";
+  "badge=0&autopause=1&portrait=false&title=false&byline=false";
 ---
 
 <Layout>
@@ -25,17 +25,20 @@ const vimeoParams =
             alt="edit like you give a f"
             loading="eager"
           />
-          <div class="relative inline-block">
+          <div class="avatar-float relative inline-block">
             <div
-              class="absolute inset-0 rounded-full bg-amber-300/40 blur-3xl dark:bg-amber-500/20"
+              class="avatar-glow absolute inset-0 rounded-full blur-3xl"
             >
             </div>
 
-            <Image
-              class="relative mb-3 rounded-full"
+            <Picture
+              class="avatar-feather relative mb-3 h-auto w-56 rounded-full brightness-[0.95] contrast-[1.16] saturate-[1.22] sm:w-[350px]"
               src={thuanFace}
               width={350}
-              format={"webp"}
+              widths={[224, 350]}
+              sizes="(max-width: 639px) 224px, 350px"
+              formats={["avif"]}
+              fallbackFormat="webp"
               alt="Thuan Pham"
               loading="eager"
               fetchpriority="high"
@@ -47,7 +50,7 @@ const vimeoParams =
         </p>
         <a
           id="whatsapp"
-          class="text-2xl font-bold text-green-500 decoration-dashed hover:text-green-400 hover:underline"
+          class="whitespace-nowrap text-[clamp(0.92rem,4.2vw,1.5rem)] font-bold text-green-500 decoration-dashed hover:text-green-400 hover:underline sm:text-2xl"
           href="https://wa.me/84765650452"
           target="_blank"
           rel="noopener noreferrer"
@@ -112,10 +115,60 @@ const vimeoParams =
       }
 
       #af {
-        margin-bottom: -60px;
+        margin-bottom: -35px;
       }
 
-      #af:hover {
+      @media (min-width: 640px) {
+        #af {
+          margin-bottom: -60px;
+        }
+      }
+
+      .avatar-float {
+        will-change: transform;
+        animation: space-float 6.5s ease-in-out infinite;
+      }
+
+      @keyframes space-float {
+        0%,
+        100% {
+          transform: translate3d(0, 0, 0) rotate(0deg);
+        }
+        35% {
+          transform: translate3d(1.5px, -4.5px, 0) rotate(0.5deg);
+        }
+        70% {
+          transform: translate3d(-1.5px, -2px, 0) rotate(-0.4deg);
+        }
+      }
+
+      :global(.avatar-glow) {
+        background-color: rgba(250, 185, 15, 0.72);
+      }
+
+      :global(html[data-theme="dark"] .avatar-glow) {
+        background-color: rgba(245, 158, 11, 0.2);
+      }
+
+      :global(.avatar-feather) {
+        -webkit-mask-image: radial-gradient(
+          50% 54.5% at 50% 43.5%,
+          #000 77%,
+          rgba(0, 0, 0, 0.72) 88%,
+          rgba(0, 0, 0, 0.25) 95%,
+          transparent 100%
+        );
+        mask-image: radial-gradient(
+          50% 54.5% at 50% 43.5%,
+          #000 77%,
+          rgba(0, 0, 0, 0.72) 88%,
+          rgba(0, 0, 0, 0.25) 95%,
+          transparent 100%
+        );
+      }
+
+      #af:hover,
+      #af:global(.is-shaking) {
         animation: horizontal-shaking 0.25s infinite;
       }
 
@@ -186,5 +239,63 @@ const vimeoParams =
         }
       }
     </style>
+    <script>
+      function initAfRandomShake() {
+        const af = document.getElementById("af");
+        if (!af) return;
+
+        const totalWindowMs = 2000;
+        const startTime = performance.now();
+        let timerId: number;
+
+        const randBetween = (min: number, max: number) =>
+          min + Math.random() * (max - min);
+
+        const step = (isFirst = false) => {
+          const elapsed = performance.now() - startTime;
+          if (elapsed >= totalWindowMs) {
+            af.classList.remove("is-shaking");
+            return;
+          }
+
+          // Start almost right away on first burst, then random short pauses within the 2s window
+          const pauseMs = isFirst ? randBetween(0, 60) : randBetween(120, 350);
+          timerId = window.setTimeout(() => {
+            const remaining = totalWindowMs - (performance.now() - startTime);
+            if (remaining <= 0) {
+              af.classList.remove("is-shaking");
+              return;
+            }
+
+            af.classList.add("is-shaking");
+            const burstMs = Math.min(randBetween(250, 550), remaining);
+            timerId = window.setTimeout(() => {
+              af.classList.remove("is-shaking");
+              step();
+            }, burstMs);
+          }, pauseMs);
+        };
+
+        step(true);
+
+        document.addEventListener(
+          "astro:before-swap",
+          () => {
+            clearTimeout(timerId);
+            af.classList.remove("is-shaking");
+          },
+          { once: true }
+        );
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initAfRandomShake, {
+          once: true,
+        });
+      } else {
+        initAfRandomShake();
+      }
+      document.addEventListener("astro:after-swap", initAfRandomShake);
+    </script>
   </main>
 </Layout>

@@ -8,9 +8,6 @@ import { SITE } from "./src/config";
 // https://astro.build/config
 export default defineConfig({
   site: SITE.website,
-  prefetch: {
-    prefetchAll: true,
-  },
   build: {
     inlineStylesheets: "always",
   },
@@ -39,6 +36,9 @@ export default defineConfig({
     },
   },
   vite: {
+    build: {
+      assetsInlineLimit: 8192,
+    },
     optimizeDeps: {
       exclude: ["@resvg/resvg-js"],
     },

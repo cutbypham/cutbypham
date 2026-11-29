@@ -56,20 +56,7 @@ module.exports = {
       fontFamily: {
         mono: ["Shantell Sans", "monospace"],
       },
-
-      typography: {
-        DEFAULT: {
-          css: {
-            pre: {
-              color: false,
-            },
-            code: {
-              color: false,
-            },
-          },
-        },
-      },
     },
   },
-  plugins: [require("@tailwindcss/typography")],
+  plugins: [],
 };
