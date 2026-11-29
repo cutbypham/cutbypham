@@ -1,6 +1,7 @@
 import { defineConfig } from "astro/config";
 import tailwind from "@astrojs/tailwind";
 import react from "@astrojs/react";
+import sitemap from "@astrojs/sitemap";
 import remarkToc from "remark-toc";
 import remarkCollapse from "remark-collapse";
 import { SITE } from "./src/config";
@@ -19,6 +20,7 @@ export default defineConfig({
       applyBaseStyles: false,
     }),
     react(),
+    sitemap(),
   ],
   markdown: {
     remarkPlugins: [
