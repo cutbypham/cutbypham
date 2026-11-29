@@ -11,6 +11,12 @@ export default defineConfig({
   prefetch: {
     prefetchAll: true,
   },
+  build: {
+    inlineStylesheets: "always",
+  },
+  image: {
+    domains: ["i.vimeocdn.com"],
+  },
   integrations: [
     tailwind({
       applyBaseStyles: false,

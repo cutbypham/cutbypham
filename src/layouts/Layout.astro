@@ -35,7 +35,7 @@ const socialImageURL = new URL(
 <!doctype html>
 <html
   lang=`${LOCALE.lang ?? "en"}`
-  class={`${scrollSmooth && "scroll-smooth"}`}
+  class={scrollSmooth ? "scroll-smooth" : undefined}
 >
   <head>
     <meta charset="UTF-8" />
@@ -64,12 +64,13 @@ const socialImageURL = new URL(
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={socialImageURL} />
 
-    <!-- Google Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Self-hosted Shantell Sans Font -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Mynerve&family=Pangolin&family=Shantell+Sans:ital,wght@0,300..800;1,300..800&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="/fonts/shantell-sans-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
 
     <meta name="theme-color" content="" />
@@ -86,7 +87,62 @@ const socialImageURL = new URL(
       )
     }
 
-    <script is:inline src="/toggle-theme.js"></script>
+    <script is:inline>
+      (function () {
+        const primaryColorScheme = "";
+        const currentTheme = localStorage.getItem("theme");
+
+        function getPreferTheme() {
+          if (currentTheme) return currentTheme;
+          if (primaryColorScheme) return primaryColorScheme;
+          return window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        }
+
+        let themeValue = getPreferTheme();
+
+        function reflectPreference() {
+          document.firstElementChild.setAttribute("data-theme", themeValue);
+          document
+            .querySelector("#theme-btn")
+            ?.setAttribute("aria-label", themeValue);
+          document
+            .querySelector("meta[name='theme-color']")
+            ?.setAttribute(
+              "content",
+              themeValue === "dark" ? "rgb(17, 17, 17)" : "rgb(255, 255, 255)"
+            );
+        }
+
+        function setPreference() {
+          localStorage.setItem("theme", themeValue);
+          reflectPreference();
+        }
+
+        reflectPreference();
+
+        function setThemeFeature() {
+          reflectPreference();
+          document
+            .querySelector("#theme-btn")
+            ?.addEventListener("click", () => {
+              themeValue = themeValue === "light" ? "dark" : "light";
+              setPreference();
+            });
+        }
+
+        window.addEventListener("DOMContentLoaded", setThemeFeature);
+        document.addEventListener("astro:after-swap", setThemeFeature);
+
+        window
+          .matchMedia("(prefers-color-scheme: dark)")
+          .addEventListener("change", ({ matches: isDark }) => {
+            themeValue = isDark ? "dark" : "light";
+            setPreference();
+          });
+      })();
+    </script>
   </head>
   <body>
     <div>

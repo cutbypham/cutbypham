@@ -1,0 +1,283 @@
+---
+import { getImage } from "astro:assets";
+
+export interface Props {
+  id: string;
+  title: string;
+  params?: string;
+}
+
+const { id, title, params = "" } = Astro.props;
+
+let posterSrc: string | undefined;
+try {
+  const res = await fetch(`https://vimeo.com/api/v2/video/${id}.json`);
+  const data = await res.json();
+  const rawThumb: string | undefined = data?.[0]?.thumbnail_large;
+  if (rawThumb) {
+    const hiResUrl = rawThumb.replace(/d_\d+/, "d_1280");
+    const optimized = await getImage({
+      src: hiResUrl,
+      width: 736,
+      height: 414,
+      format: "webp",
+      quality: 75,
+    });
+    posterSrc = optimized.src;
+  }
+} catch {
+  posterSrc = undefined;
+}
+
+const searchParams = new URLSearchParams(params);
+if (!searchParams.has("dnt")) searchParams.set("dnt", "1");
+---
+
+<lite-vimeo data-id={id} data-params={searchParams.toString()} data-title={title}>
+  {
+    posterSrc && (
+      <img
+        src={posterSrc}
+        alt={title}
+        width="736"
+        height="414"
+        loading="lazy"
+        decoding="async"
+        data-abovethefold="0"
+        class="ltv-poster"
+      />
+    )
+  }
+  <a
+    class="ltv-playbtn"
+    href={`https://vimeo.com/${id}`}
+    aria-label={`Play video: ${title}`}
+  ></a>
+</lite-vimeo>
+
+<style is:global>
+  lite-vimeo {
+    font-size: 10px;
+    background-color: #000;
+    position: relative;
+    display: block;
+    contain: content;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+  }
+
+  lite-vimeo > .ltv-poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  lite-vimeo > iframe {
+    all: unset !important;
+    width: 100% !important;
+    height: 100% !important;
+    position: absolute !important;
+    inset: 0 !important;
+    border: 0 !important;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  lite-vimeo.ltv-ready > iframe,
+  lite-vimeo.ltv-activated > iframe {
+    opacity: 1;
+  }
+
+  lite-vimeo > .ltv-playbtn {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    outline: 0;
+    border: 0;
+    cursor: pointer;
+    z-index: 1;
+  }
+
+  lite-vimeo > .ltv-playbtn::before {
+    width: 6.5em;
+    height: 4em;
+    background: rgba(23, 35, 34, 0.75);
+    opacity: 0.85;
+    border-radius: 0.4rem;
+    transition: background-color 0.2s cubic-bezier(0, 0, 0.2, 1),
+      opacity 0.2s cubic-bezier(0, 0, 0.2, 1);
+  }
+
+  lite-vimeo > .ltv-playbtn:focus-visible::before {
+    outline: 2px dashed #fff;
+    outline-offset: 2px;
+  }
+
+  lite-vimeo:hover > .ltv-playbtn::before {
+    background-color: #00adef;
+    opacity: 1;
+  }
+
+  lite-vimeo > .ltv-playbtn::after {
+    border-style: solid;
+    border-width: 1em 0 1em 1.7em;
+    border-color: transparent transparent transparent #fff;
+  }
+
+  lite-vimeo > .ltv-playbtn::before,
+  lite-vimeo > .ltv-playbtn::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate3d(-50%, -50%, 0);
+  }
+
+  lite-vimeo.ltv-ready > .ltv-poster,
+  lite-vimeo.ltv-ready > .ltv-playbtn,
+  lite-vimeo.ltv-activated > .ltv-poster,
+  lite-vimeo.ltv-activated > .ltv-playbtn {
+    opacity: 0;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  class LiteVimeo extends HTMLElement {
+    static preconnected = false;
+    private observer?: IntersectionObserver;
+
+    connectedCallback() {
+      this.addEventListener("pointerover", LiteVimeo.warmConnections, {
+        once: true,
+      });
+
+      const playLink = this.querySelector<HTMLAnchorElement>("a.ltv-playbtn");
+      if (playLink) {
+        const playBtn = document.createElement("button");
+        playBtn.type = "button";
+        playBtn.className = playLink.className;
+        playBtn.setAttribute(
+          "aria-label",
+          playLink.getAttribute("aria-label") || "Play video"
+        );
+        playLink.replaceWith(playBtn);
+      }
+
+      this.addEventListener("click", e => this.playImmediately(e));
+      this.scheduleLazyPlayer();
+    }
+
+    disconnectedCallback() {
+      this.observer?.disconnect();
+    }
+
+    private scheduleLazyPlayer() {
+      const observeWhenIdle = () => {
+        const startObserving = () => {
+          if (
+            this.classList.contains("ltv-activated") ||
+            this.classList.contains("ltv-ready")
+          ) {
+            return;
+          }
+          this.observer = new IntersectionObserver(
+            entries => {
+              if (entries.some(entry => entry.isIntersecting)) {
+                this.observer?.disconnect();
+                this.preloadIframe();
+              }
+            },
+            { rootMargin: "250px 0px" }
+          );
+          this.observer.observe(this);
+        };
+
+        if ("requestIdleCallback" in window) {
+          window.requestIdleCallback(startObserving, { timeout: 1500 });
+        } else {
+          setTimeout(startObserving, 400);
+        }
+      };
+
+      if (document.readyState === "complete") {
+        observeWhenIdle();
+      } else {
+        window.addEventListener("load", observeWhenIdle, { once: true });
+      }
+    }
+
+    static addPrefetch(rel: string, url: string) {
+      const linkEl = document.createElement("link");
+      linkEl.rel = rel;
+      linkEl.href = url;
+      document.head.append(linkEl);
+    }
+
+    static warmConnections() {
+      if (LiteVimeo.preconnected) return;
+      LiteVimeo.addPrefetch("preconnect", "https://player.vimeo.com");
+      LiteVimeo.addPrefetch("preconnect", "https://i.vimeocdn.com");
+      LiteVimeo.addPrefetch("preconnect", "https://f.vimeocdn.com");
+      LiteVimeo.preconnected = true;
+    }
+
+    private createIframe(autoplay: boolean): HTMLIFrameElement {
+      const videoId = encodeURIComponent(this.dataset.id || "");
+      const params = new URLSearchParams(this.dataset.params || "");
+      if (autoplay) {
+        params.set("autoplay", "1");
+      }
+      const iframeEl = document.createElement("iframe");
+      iframeEl.title = this.dataset.title || "Vimeo video player";
+      iframeEl.allow =
+        "autoplay; fullscreen; picture-in-picture; clipboard-write";
+      iframeEl.allowFullscreen = true;
+      iframeEl.src = `https://player.vimeo.com/video/${videoId}?${params.toString()}`;
+      return iframeEl;
+    }
+
+    private preloadIframe() {
+      if (
+        this.classList.contains("ltv-warming") ||
+        this.classList.contains("ltv-activated")
+      ) {
+        return;
+      }
+      LiteVimeo.warmConnections();
+      this.classList.add("ltv-warming");
+      const iframeEl = this.createIframe(false);
+      iframeEl.addEventListener(
+        "load",
+        () => {
+          if (!this.classList.contains("ltv-activated")) {
+            this.classList.add("ltv-ready");
+          }
+        },
+        { once: true }
+      );
+      this.append(iframeEl);
+    }
+
+    private playImmediately(e: Event) {
+      if (
+        this.classList.contains("ltv-ready") ||
+        this.classList.contains("ltv-activated")
+      ) {
+        return;
+      }
+      e.preventDefault();
+      this.observer?.disconnect();
+      this.querySelector("iframe")?.remove();
+      this.classList.add("ltv-activated");
+      this.append(this.createIframe(true));
+    }
+  }
+
+  if (!customElements.get("lite-vimeo")) {
+    customElements.define("lite-vimeo", LiteVimeo);
+  }
+</script>
