@@ -3,16 +3,15 @@
   "version": "4.2.0",
   "private": false,
   "scripts": {
-    "dev": "astro dev --host",
-    "start": "astro dev",
+    "dev": "astro dev --host 0.0.0.0 --port 3000",
+    "start": "astro preview --host 0.0.0.0 --port 3000",
     "build": "astro build && jampack ./dist",
-    "preview": "astro preview",
+    "preview": "astro preview --host 0.0.0.0 --port 3000",
     "sync": "astro sync",
     "astro": "astro",
     "format:check": "prettier --check . --plugin=prettier-plugin-astro",
     "format": "prettier --write . --plugin=prettier-plugin-astro",
     "cz": "cz",
-    "prepare": "husky install",
     "lint": "eslint ."
   },
   "dependencies": {

@@ -35,7 +35,14 @@ export default defineConfig({
       wrap: true,
     },
   },
+  server: {
+    host: "0.0.0.0",
+    port: 3000,
+  },
   vite: {
+    server: {
+      allowedHosts: true,
+    },
     build: {
       assetsInlineLimit: 8192,
     },
