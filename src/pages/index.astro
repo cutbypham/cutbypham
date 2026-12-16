@@ -2,7 +2,7 @@
 import Layout from "@layouts/Layout.astro";
 import LiteVimeo from "@components/LiteVimeo.astro";
 
-import { Image, Picture } from "astro:assets";
+import { Picture } from "astro:assets";
 import thuanFace from "@assets/images/new-profile.png";
 import editLikeYouGiveAF from "@assets/images/af.png";
 
@@ -17,17 +17,24 @@ const vimeoParams =
       <h1>
         Thuan Pham<div class="text-2xl">/ Video Editor</div>
         <div>
-          <Image
+          <Picture
             id="af"
-            class="sepia-0"
+            class="h-auto w-full sepia-0"
             src={editLikeYouGiveAF}
-            format="png"
+            width={736}
+            widths={[360, 736]}
+            sizes="(max-width: 768px) calc(100vw - 2rem), 736px"
+            formats={["avif"]}
+            fallbackFormat="webp"
             alt="edit like you give a f"
             loading="eager"
+            decoding="async"
+            fetchpriority="auto"
           />
           <div class="avatar-float relative inline-block">
             <div
-              class="avatar-glow absolute inset-0 rounded-full blur-3xl"
+              class="avatar-glow pointer-events-none absolute rounded-full"
+              aria-hidden="true"
             >
             </div>
 
@@ -41,6 +48,7 @@ const vimeoParams =
               fallbackFormat="webp"
               alt="Thuan Pham"
               loading="eager"
+              decoding="sync"
               fetchpriority="high"
             />
           </div>
@@ -79,7 +87,7 @@ const vimeoParams =
           target="_blank"
           rel="noopener noreferrer"
           id="shake-button"
-          class="inline-block mb-8 me-2 ml-2 rounded-lg bg-green-700 px-5 py-2.5 text-5xl font-medium text-white hover:bg-green-800 focus:outline-none focus:ring-4 focus:ring-green-300 dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800"
+          class="mb-8 me-2 ml-2 inline-block rounded-lg bg-green-700 px-5 py-2.5 text-5xl font-medium text-white hover:bg-green-800 focus:outline-none focus:ring-4 focus:ring-green-300 dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800"
         >
           Let's work together
         </a>
@@ -92,26 +100,12 @@ const vimeoParams =
       #hero h1 {
         @apply my-4 inline-block text-3xl font-bold sm:my-8 sm:text-5xl;
       }
-      #hero .rss-link {
-        @apply mb-6;
-      }
-      #hero .rss-icon {
-        @apply mb-2 h-6 w-6 scale-110 fill-skin-accent sm:mb-3 sm:scale-125;
-      }
       #hero p {
         @apply my-4;
       }
 
-      #shake {
-        animation: tilt-n-move-shaking-avata 1.5s infinite;
-      }
-
       #shake-button:hover {
         animation: tilt-n-move-shaking 0.25s infinite;
-      }
-
-      #button-heading:focus {
-        animation: horizontal-shaking 0.01s infinite;
       }
 
       #af {
@@ -143,11 +137,22 @@ const vimeoParams =
       }
 
       :global(.avatar-glow) {
-        background-color: rgba(250, 185, 15, 0.72);
+        inset: -2.5rem;
+        background: radial-gradient(
+          circle,
+          rgba(250, 185, 15, 0.52) 0%,
+          rgba(250, 185, 15, 0.22) 45%,
+          transparent 72%
+        );
       }
 
       :global(html[data-theme="dark"] .avatar-glow) {
-        background-color: rgba(245, 158, 11, 0.2);
+        background: radial-gradient(
+          circle,
+          rgba(245, 158, 11, 0.22) 0%,
+          rgba(245, 158, 11, 0.08) 45%,
+          transparent 72%
+        );
       }
 
       :global(.avatar-feather) {
@@ -172,75 +177,56 @@ const vimeoParams =
         animation: horizontal-shaking 0.25s infinite;
       }
 
-      @keyframes tilt-n-move-shaking-avata {
-        0% {
-          transform: translate(0, 0) rotate(0deg);
-          filter: blur(0.1px);
-        }
-        25% {
-          transform: translate(2px, 2px) rotate(2deg);
-          filter: blur(0.25px);
-        }
-        50% {
-          transform: translate(0, 0) rotate(0eg);
-          filter: blur(0.5px);
-        }
-        75% {
-          transform: translate(-2px, 2px) rotate(-2deg);
-        }
-        100% {
-          transform: translate(0, 0) rotate(0deg);
-          filter: blur(1px);
-        }
-      }
-
       @keyframes tilt-n-move-shaking {
         0% {
-          transform: translate(0, 0) rotate(0deg);
-          filter: blur(0.1px);
+          transform: translate3d(0, 0, 0) rotate(0deg);
         }
         25% {
-          transform: translate(5px, 5px) rotate(5deg);
-          filter: blur(0.25px);
+          transform: translate3d(5px, 5px, 0) rotate(5deg);
         }
         50% {
-          transform: translate(0, 0) rotate(0eg);
-          filter: blur(0.5px);
+          transform: translate3d(0, 0, 0) rotate(0deg);
         }
         75% {
-          transform: translate(-5px, 5px) rotate(-5deg);
+          transform: translate3d(-5px, 5px, 0) rotate(-5deg);
         }
         100% {
-          transform: translate(0, 0) rotate(0deg);
-          filter: blur(1px);
+          transform: translate3d(0, 0, 0) rotate(0deg);
         }
       }
 
       @keyframes horizontal-shaking {
         0% {
-          transform: translateX(0);
-          filter: blur(1px);
+          transform: translate3d(0, 0, 0);
         }
         25% {
-          transform: translateX(1px);
-          filter: blur(2px);
+          transform: translate3d(1px, 0, 0);
         }
         50% {
-          transform: translateX(-1px);
-          filter: blur(3px);
+          transform: translate3d(-1px, 0, 0);
         }
         75% {
-          transform: translateX(1px);
-          filter: blur(4px);
+          transform: translate3d(1px, 0, 0);
         }
         100% {
-          transform: translateX(0);
-          filter: blur(5px);
+          transform: translate3d(0, 0, 0);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .avatar-float,
+        #af:hover,
+        #af:global(.is-shaking),
+        #shake-button:hover {
+          animation: none;
         }
       }
     </style>
     <script>
       function initAfRandomShake() {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          return;
+        }
         const af = document.getElementById("af");
         if (!af) return;
 

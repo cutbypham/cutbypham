@@ -7,6 +7,7 @@ import Datetime from "@components/Datetime";
 import type { CollectionEntry } from "astro:content";
 import { slugifyStr } from "@utils/slugify";
 import PostComments from "@components/PostComments.astro";
+import "@styles/prose.css";
 
 export interface Props {
   post: CollectionEntry<"blog">;

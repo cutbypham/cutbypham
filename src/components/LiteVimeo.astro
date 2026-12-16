@@ -9,26 +9,55 @@ export interface Props {
 
 const { id, title, params = "" } = Astro.props;
 
+let posterAvifSrcSet: string | undefined;
+let posterWebpSrcSet: string | undefined;
 let posterSrc: string | undefined;
+
 try {
   const res = await fetch(`https://vimeo.com/api/v2/video/${id}.json`);
   const data = await res.json();
   const rawThumb: string | undefined = data?.[0]?.thumbnail_large;
   if (rawThumb) {
     const hiResUrl = rawThumb.replace(/d_\d+/, "d_1280");
-    const optimized = await getImage({
-      src: hiResUrl,
-      width: 736,
-      height: 414,
-      format: "webp",
-      quality: 75,
-    });
-    posterSrc = optimized.src;
+    const [avif480, avif736, webp480, webp736] = await Promise.all([
+      getImage({
+        src: hiResUrl,
+        width: 480,
+        height: 270,
+        format: "avif",
+        quality: 60,
+      }),
+      getImage({
+        src: hiResUrl,
+        width: 736,
+        height: 414,
+        format: "avif",
+        quality: 62,
+      }),
+      getImage({
+        src: hiResUrl,
+        width: 480,
+        height: 270,
+        format: "webp",
+        quality: 72,
+      }),
+      getImage({
+        src: hiResUrl,
+        width: 736,
+        height: 414,
+        format: "webp",
+        quality: 75,
+      }),
+    ]);
+    posterAvifSrcSet = `${avif480.src} 480w, ${avif736.src} 736w`;
+    posterWebpSrcSet = `${webp480.src} 480w, ${webp736.src} 736w`;
+    posterSrc = webp736.src;
   }
 } catch {
   posterSrc = undefined;
 }
 
+const posterSizes = "(max-width: 768px) calc(100vw - 2rem), 736px";
 const searchParams = new URLSearchParams(params);
 searchParams.set("api", "1");
 if (!searchParams.has("dnt")) searchParams.set("dnt", "1");
@@ -38,16 +67,28 @@ if (!searchParams.has("dnt")) searchParams.set("dnt", "1");
   <div class="ltv-stage">
     {
       posterSrc && (
-        <img
-          src={posterSrc}
-          alt={title}
-          width="736"
-          height="414"
-          loading="lazy"
-          decoding="async"
-          data-abovethefold="0"
-          class="ltv-poster"
-        />
+        <picture class="ltv-poster">
+          {posterAvifSrcSet && (
+            <source
+              type="image/avif"
+              srcset={posterAvifSrcSet}
+              sizes={posterSizes}
+            />
+          )}
+          <img
+            src={posterSrc}
+            srcset={posterWebpSrcSet}
+            sizes={posterSizes}
+            alt={title}
+            width="736"
+            height="414"
+            loading="lazy"
+            decoding="async"
+            fetchpriority="low"
+            data-abovethefold="0"
+            class="ltv-poster-img"
+          />
+        </picture>
       )
     }
     <button
@@ -128,9 +169,15 @@ if (!searchParams.has("dnt")) searchParams.set("dnt", "1");
     z-index: 1;
     width: 100%;
     height: 100%;
-    object-fit: cover;
     display: block;
     transition: opacity 0.2s ease;
+  }
+
+  lite-vimeo .ltv-poster-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 
   lite-vimeo.ltv-ready .ltv-stage > .ltv-poster,
@@ -236,9 +283,9 @@ if (!searchParams.has("dnt")) searchParams.set("dnt", "1");
   class LiteVimeo extends HTMLElement {
     static preconnected = false;
     private static instances = new Set<LiteVimeo>();
-    private observer?: IntersectionObserver;
     private iframeEl?: HTMLIFrameElement;
     private stageEl?: HTMLElement | null;
+    private listenersAttached = false;
     private playerReady = false;
     private pendingPlay = false;
     private isPlaying = false;
@@ -269,25 +316,39 @@ if (!searchParams.has("dnt")) searchParams.set("dnt", "1");
     connectedCallback() {
       LiteVimeo.instances.add(this);
       this.stageEl = this.querySelector<HTMLElement>(".ltv-stage");
-      window.addEventListener("message", this.boundOnMessage);
-      document.addEventListener("fullscreenchange", this.boundOnFsChange);
 
       this.addEventListener("pointerover", LiteVimeo.warmConnections, {
         once: true,
+        passive: true,
+      });
+      this.addEventListener("touchstart", LiteVimeo.warmConnections, {
+        once: true,
+        passive: true,
+      });
+      this.addEventListener("focusin", LiteVimeo.warmConnections, {
+        once: true,
+        passive: true,
       });
 
       const hitArea = this.querySelector<HTMLButtonElement>("button.ltv-hitarea");
       hitArea?.addEventListener("click", e => this.handleHitAreaClick(e));
-
-      this.scheduleLazyPlayer();
     }
 
     disconnectedCallback() {
       LiteVimeo.instances.delete(this);
-      this.observer?.disconnect();
       clearTimeout(this.singleTapTimer);
-      window.removeEventListener("message", this.boundOnMessage);
-      document.removeEventListener("fullscreenchange", this.boundOnFsChange);
+      if (this.listenersAttached) {
+        window.removeEventListener("message", this.boundOnMessage);
+        document.removeEventListener("fullscreenchange", this.boundOnFsChange);
+        this.listenersAttached = false;
+      }
+    }
+
+    private ensureActiveListeners() {
+      if (this.listenersAttached) return;
+      window.addEventListener("message", this.boundOnMessage);
+      document.addEventListener("fullscreenchange", this.boundOnFsChange);
+      this.listenersAttached = true;
     }
 
     private static pauseOthers(active: LiteVimeo) {
@@ -372,36 +433,6 @@ if (!searchParams.has("dnt")) searchParams.set("dnt", "1");
       }
     }
 
-    private scheduleLazyPlayer() {
-      const observeWhenIdle = () => {
-        const startObserving = () => {
-          if (this.iframeEl) return;
-          this.observer = new IntersectionObserver(
-            entries => {
-              if (entries.some(entry => entry.isIntersecting)) {
-                this.observer?.disconnect();
-                this.preloadIframe();
-              }
-            },
-            { rootMargin: "250px 0px" }
-          );
-          this.observer.observe(this);
-        };
-
-        if ("requestIdleCallback" in window) {
-          window.requestIdleCallback(startObserving, { timeout: 1500 });
-        } else {
-          setTimeout(startObserving, 400);
-        }
-      };
-
-      if (document.readyState === "complete") {
-        observeWhenIdle();
-      } else {
-        window.addEventListener("load", observeWhenIdle, { once: true });
-      }
-    }
-
     static addPrefetch(rel: string, url: string) {
       const linkEl = document.createElement("link");
       linkEl.rel = rel;
@@ -430,22 +461,6 @@ if (!searchParams.has("dnt")) searchParams.set("dnt", "1");
       iframeEl.allowFullscreen = true;
       iframeEl.src = `https://player.vimeo.com/video/${videoId}?${params.toString()}`;
       return iframeEl;
-    }
-
-    private preloadIframe() {
-      if (this.iframeEl) return;
-      LiteVimeo.warmConnections();
-      const iframeEl = this.createIframe(false);
-      iframeEl.addEventListener(
-        "load",
-        () => {
-          this.classList.add("ltv-ready");
-          this.sendVimeoCommand("ping");
-        },
-        { once: true }
-      );
-      this.iframeEl = iframeEl;
-      (this.stageEl || this).append(iframeEl);
     }
 
     private enterContainerFullscreen() {
@@ -522,7 +537,7 @@ if (!searchParams.has("dnt")) searchParams.set("dnt", "1");
     }
 
     private togglePlayPause() {
-      this.observer?.disconnect();
+      this.ensureActiveListeners();
 
       if (this.isPlaying) {
         this.isPlaying = false;
@@ -532,6 +547,7 @@ if (!searchParams.has("dnt")) searchParams.set("dnt", "1");
         return;
       }
 
+      LiteVimeo.warmConnections();
       LiteVimeo.pauseOthers(this);
       this.isPlaying = true;
       this.classList.add("ltv-playing");
