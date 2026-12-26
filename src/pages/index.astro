@@ -8,6 +8,19 @@ import editLikeYouGiveAF from "@assets/images/af.png";
 
 const vimeoParams =
   "badge=0&autopause=1&portrait=false&title=false&byline=false";
+
+const showcaseVideos = [
+  {
+    id: "1067583918",
+    title: "Dubai Yacht",
+    summary: "Pacing, story structure, music & clean transitions.",
+  },
+  {
+    id: "1067588833",
+    title: "Austin Vlog — Ep 1",
+    summary: "Cold-open hook, tight vlog rhythm & sound design.",
+  },
+];
 ---
 
 <Layout>
@@ -15,79 +28,93 @@ const vimeoParams =
   <main id="main-content">
     <section id="hero">
       <h1>
-        Thuan Pham<div class="text-2xl">/ Video Editor</div>
-        <div>
+        Thuan Pham<span class="block text-2xl font-bold">/ Video Editor</span>
+      </h1>
+      <div>
+        <Picture
+          id="af"
+          class="h-auto w-full sepia-0"
+          src={editLikeYouGiveAF}
+          width={736}
+          widths={[360, 736]}
+          sizes="(max-width: 768px) calc(100vw - 2rem), 736px"
+          formats={["avif"]}
+          fallbackFormat="webp"
+          alt="edit like you give a f"
+          loading="eager"
+          decoding="async"
+          fetchpriority="auto"
+        />
+        <div class="avatar-float relative inline-block">
+          <div
+            class="avatar-glow pointer-events-none absolute rounded-full"
+            aria-hidden="true"
+          >
+          </div>
+
           <Picture
-            id="af"
-            class="h-auto w-full sepia-0"
-            src={editLikeYouGiveAF}
-            width={736}
-            widths={[360, 736]}
-            sizes="(max-width: 768px) calc(100vw - 2rem), 736px"
+            class="avatar-feather relative mb-3 h-auto w-56 rounded-full brightness-[0.95] contrast-[1.16] saturate-[1.22] sm:w-[350px]"
+            src={thuanFace}
+            width={350}
+            widths={[224, 350]}
+            sizes="(max-width: 639px) 224px, 350px"
             formats={["avif"]}
             fallbackFormat="webp"
-            alt="edit like you give a f"
+            alt="Thuan Pham"
             loading="eager"
-            decoding="async"
-            fetchpriority="auto"
+            decoding="sync"
+            fetchpriority="high"
           />
-          <div class="avatar-float relative inline-block">
-            <div
-              class="avatar-glow pointer-events-none absolute rounded-full"
-              aria-hidden="true"
-            >
-            </div>
-
-            <Picture
-              class="avatar-feather relative mb-3 h-auto w-56 rounded-full brightness-[0.95] contrast-[1.16] saturate-[1.22] sm:w-[350px]"
-              src={thuanFace}
-              width={350}
-              widths={[224, 350]}
-              sizes="(max-width: 639px) 224px, 350px"
-              formats={["avif"]}
-              fallbackFormat="webp"
-              alt="Thuan Pham"
-              loading="eager"
-              decoding="sync"
-              fetchpriority="high"
-            />
-          </div>
         </div>
-        <p class="text-[19px]">
-          I can help you upload more consistently by owning pacing and structure
-        </p>
+      </div>
+      <p class="mx-auto max-w-xl text-center text-[19px]">
+        I can help you upload more consistently by owning pacing and structure
+      </p>
+      <div class="contact-links mt-3 flex flex-col items-center text-center">
         <a
           id="whatsapp"
-          class="whitespace-nowrap text-[clamp(0.92rem,4.2vw,1.5rem)] font-bold text-green-500 decoration-dashed hover:text-green-400 hover:underline sm:text-2xl"
+          class="whitespace-nowrap text-[clamp(0.92rem,4.2vw,1.5rem)] font-bold text-green-600 decoration-dashed hover:text-green-500 hover:underline sm:text-2xl"
           href="https://wa.me/84765650452"
           target="_blank"
           rel="noopener noreferrer"
         >
           Chat on WhatsApp: +84 765 650 452
         </a>
-      </h1>
-      <section id="lifestyle" class="mb-8 mt-8">
-        <br />
-        <LiteVimeo
-          id="1067583918"
-          title="Dubai Yacht"
-          params={vimeoParams}
-        />
-        <br />
-        <LiteVimeo
-          id="1067588833"
-          title="Austin Vlog Ep 1"
-          params={vimeoParams}
-        />
-        <br />
+      </div>
+
+      <section id="lifestyle" class="mb-10 mt-10">
+        <h2 class="mb-6 text-left text-2xl font-bold sm:text-3xl">
+          Selected Work
+        </h2>
+
+        <div class="space-y-10">
+          {
+            showcaseVideos.map(video => (
+              <article class="video-card text-left">
+                <div class="overflow-hidden rounded-lg border border-skin-line/20 bg-black shadow-lg">
+                  <LiteVimeo
+                    id={video.id}
+                    title={video.title}
+                    params={vimeoParams}
+                  />
+                </div>
+                <h3 class="mt-3 text-xl font-bold sm:text-2xl">{video.title}</h3>
+                <p class="mt-1 text-sm opacity-80 sm:text-base">
+                  {video.summary}
+                </p>
+              </article>
+            ))
+          }
+        </div>
       </section>
-      <section>
+
+      <section class="pb-4 text-center">
         <a
           href="https://wa.me/84765650452"
           target="_blank"
           rel="noopener noreferrer"
           id="shake-button"
-          class="mb-8 me-2 ml-2 inline-block rounded-lg bg-green-700 px-5 py-2.5 text-5xl font-medium text-white hover:bg-green-800 focus:outline-none focus:ring-4 focus:ring-green-300 dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800"
+          class="mb-4 inline-block rounded-lg bg-green-700 px-6 py-3 text-center text-2xl font-medium text-white hover:bg-green-800 focus:outline-none focus:ring-4 focus:ring-green-300 sm:text-5xl"
         >
           Let's work together
         </a>
