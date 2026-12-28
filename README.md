@@ -2,30 +2,98 @@
 
 i edit youtube videos for a living — and build tiny Windows / Chrome / Android tools when something annoys me enough.
 
-- **portfolio:** [cutbypham.pages.dev](https://cutbypham.pages.dev)
-- **youtube:** [@tplog](https://www.youtube.com/@tplog)
-- **free resolve stuff:** [awesome-davinci-resolve](https://github.com/cutbypham/awesome-davinci-resolve)
+[portfolio](https://cutbypham.pages.dev) · [youtube](https://www.youtube.com/@tplog) · [awesome-davinci-resolve](https://github.com/cutbypham/awesome-davinci-resolve)
 
-**things i built**
+---
 
-| Preview | App |
-| :---: | :--- |
-| <img src="https://raw.githubusercontent.com/cutbypham/sfxlib/main/assets/demo.jpg" width="180" alt="sfxlib demo"> | [`sfxlib`](https://github.com/cutbypham/sfxlib) — find the sound. drop the sound. move on. |
-| <img src="https://raw.githubusercontent.com/cutbypham/rustseek/main/assets/demo.png" width="180" alt="rustseek demo"> | [`rustseek`](https://github.com/cutbypham/rustseek) — windows launcher in rust. |
-| <img src="https://raw.githubusercontent.com/cutbypham/rustdir/main/assets/demo.png" width="180" alt="rustdir demo"> | [`rustdir`](https://github.com/cutbypham/rustdir) — windows file manager in rust. |
-| <img src="https://raw.githubusercontent.com/cutbypham/rustspace/main/assets/screenshot.png" width="180" alt="rustspace demo"> | [`rustspace`](https://github.com/cutbypham/rustspace) — touchcursor in rust cuz the other one kept crashing. |
-| <img src="https://raw.githubusercontent.com/cutbypham/yblock/main/docs/screenshots/thumbnail-block.png" width="180" alt="yblock demo"> | [`yblock`](https://github.com/cutbypham/yblock) — chrome extension to block youtube channels, shorts & noise. |
-| <img src="https://raw.githubusercontent.com/cutbypham/intabox/main/docs/preview.png" width="180" alt="intabox demo"> | [`intabox`](https://github.com/cutbypham/intabox) — keep it simple, one tab. |
-| <img src="https://raw.githubusercontent.com/cutbypham/ShotRust/main/assets/demo.png" width="180" alt="ShotRust demo"> | [`ShotRust`](https://github.com/cutbypham/ShotRust) — fast windows fullscreen capture & quick annotation in rust. |
-| <img src="https://raw.githubusercontent.com/cutbypham/RustAudio/main/assets/demo-toast.png" width="180" alt="RustAudio demo"> | [`RustAudio`](https://github.com/cutbypham/RustAudio) — ultra-lightweight windows audio output switcher in rust. |
+### things i built
 
-**tiny android apps**
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://github.com/cutbypham/sfxlib"><img src="https://raw.githubusercontent.com/cutbypham/sfxlib/main/assets/demo.jpg" width="320" alt="sfxlib demo"></a><br>
+      <a href="https://github.com/cutbypham/sfxlib"><strong>sfxlib</strong></a><br>
+      <sub>find the sound. drop the sound. move on.</sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://github.com/cutbypham/rustseek"><img src="https://raw.githubusercontent.com/cutbypham/rustseek/main/assets/demo.png" width="320" alt="rustseek demo"></a><br>
+      <a href="https://github.com/cutbypham/rustseek"><strong>rustseek</strong></a><br>
+      <sub>windows launcher in rust.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://github.com/cutbypham/rustdir"><img src="https://raw.githubusercontent.com/cutbypham/rustdir/main/assets/demo.png" width="320" alt="rustdir demo"></a><br>
+      <a href="https://github.com/cutbypham/rustdir"><strong>rustdir</strong></a><br>
+      <sub>windows file manager in rust.</sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://github.com/cutbypham/rustspace"><img src="https://raw.githubusercontent.com/cutbypham/rustspace/main/assets/screenshot.png" width="320" alt="rustspace demo"></a><br>
+      <a href="https://github.com/cutbypham/rustspace"><strong>rustspace</strong></a><br>
+      <sub>touchcursor in rust cuz the other one kept crashing.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://github.com/cutbypham/ShotRust"><img src="https://raw.githubusercontent.com/cutbypham/ShotRust/main/assets/demo.png" width="320" alt="ShotRust demo"></a><br>
+      <a href="https://github.com/cutbypham/ShotRust"><strong>ShotRust</strong></a><br>
+      <sub>fast screenshot & quick annotation in rust.</sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://github.com/cutbypham/RustAudio"><img src="https://raw.githubusercontent.com/cutbypham/RustAudio/main/assets/demo-toast.png" width="320" alt="RustAudio demo"></a><br>
+      <a href="https://github.com/cutbypham/RustAudio"><strong>RustAudio</strong></a><br>
+      <sub>ultra-lightweight audio output switcher in rust.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://github.com/cutbypham/yblock"><img src="https://raw.githubusercontent.com/cutbypham/yblock/main/docs/screenshots/thumbnail-block.png" width="320" alt="yblock demo"></a><br>
+      <a href="https://github.com/cutbypham/yblock"><strong>yblock</strong></a><br>
+      <sub>block youtube channels, shorts & noise.</sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://github.com/cutbypham/intabox"><img src="https://raw.githubusercontent.com/cutbypham/intabox/main/docs/preview.png" width="320" alt="intabox demo"></a><br>
+      <a href="https://github.com/cutbypham/intabox"><strong>intabox</strong></a><br>
+      <sub>keep it simple, one tab.</sub>
+    </td>
+  </tr>
+</table>
 
-| Preview | App |
-| :---: | :--- |
-| <img src="https://raw.githubusercontent.com/cutbypham/tiny-home/main/docs/screenshot.png" width="100" alt="tiny-home"> | [`tiny-home`](https://github.com/cutbypham/tiny-home) — minimalist android home launcher. |
-| <img src="https://raw.githubusercontent.com/cutbypham/tiny-photos/main/assets/demo.jpg" width="100" alt="tiny-photos"> | [`tiny-photos`](https://github.com/cutbypham/tiny-photos) — fast local android photo gallery. |
-| <img src="https://raw.githubusercontent.com/cutbypham/tiny-music/main/docs/screenshot.png" width="100" alt="tiny-music"> | [`tiny-music`](https://github.com/cutbypham/tiny-music) — pure-black OLED android music player. |
-| <img src="https://raw.githubusercontent.com/cutbypham/tiny-clock/main/docs/screenshot.png" width="100" alt="tiny-clock"> | [`tiny-clock`](https://github.com/cutbypham/tiny-clock) — single-screen OLED alarm, countdown & timer. |
-| <img src="https://raw.githubusercontent.com/cutbypham/tiny-memo/main/assets/screenshot.jpg" width="100" alt="tiny-memo"> | [`tiny-memo`](https://github.com/cutbypham/tiny-memo) — offline-first voice memo recorder. |
-| <img src="https://raw.githubusercontent.com/cutbypham/tiny-calc/main/docs/screenshot.png" width="100" alt="tiny-calc"> | [`tiny-calc`](https://github.com/cutbypham/tiny-calc) — zero-dependency OLED calculator with history. |
+### tiny android apps
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://github.com/cutbypham/tiny-home"><img src="https://raw.githubusercontent.com/cutbypham/tiny-home/main/docs/screenshot.png" width="130" alt="tiny-home"></a><br>
+      <a href="https://github.com/cutbypham/tiny-home"><strong>tiny-home</strong></a><br>
+      <sub>minimalist home launcher</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://github.com/cutbypham/tiny-photos"><img src="https://raw.githubusercontent.com/cutbypham/tiny-photos/main/assets/demo.jpg" width="130" alt="tiny-photos"></a><br>
+      <a href="https://github.com/cutbypham/tiny-photos"><strong>tiny-photos</strong></a><br>
+      <sub>fast local photo gallery</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://github.com/cutbypham/tiny-music"><img src="https://raw.githubusercontent.com/cutbypham/tiny-music/main/docs/screenshot.png" width="130" alt="tiny-music"></a><br>
+      <a href="https://github.com/cutbypham/tiny-music"><strong>tiny-music</strong></a><br>
+      <sub>pure-black OLED music player</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://github.com/cutbypham/tiny-clock"><img src="https://raw.githubusercontent.com/cutbypham/tiny-clock/main/docs/screenshot.png" width="130" alt="tiny-clock"></a><br>
+      <a href="https://github.com/cutbypham/tiny-clock"><strong>tiny-clock</strong></a><br>
+      <sub>OLED alarm, countdown & timer</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://github.com/cutbypham/tiny-memo"><img src="https://raw.githubusercontent.com/cutbypham/tiny-memo/main/assets/screenshot.jpg" width="130" alt="tiny-memo"></a><br>
+      <a href="https://github.com/cutbypham/tiny-memo"><strong>tiny-memo</strong></a><br>
+      <sub>offline voice memo recorder</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://github.com/cutbypham/tiny-calc"><img src="https://raw.githubusercontent.com/cutbypham/tiny-calc/main/docs/screenshot.png" width="130" alt="tiny-calc"></a><br>
+      <a href="https://github.com/cutbypham/tiny-calc"><strong>tiny-calc</strong></a><br>
+      <sub>OLED calculator with history</sub>
+    </td>
+  </tr>
+</table>
