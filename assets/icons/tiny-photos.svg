@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72" width="64" height="64">
+  <rect x="18" y="18" width="72" height="72" rx="16" fill="#000000"/>
+  <path fill="#F4F4F5" d="M37,33h13a4,4 0,0 1,4 4v34a4,4 0,0 1,-4 4h-13a4,4 0,0 1,-4 -4v-34a4,4 0,0 1,4 -4z"/>
+  <path fill="#F4F4F5" fill-opacity="0.55" d="M62,33h9a4,4 0,0 1,4 4v10a4,4 0,0 1,-4 4h-9a4,4 0,0 1,-4 -4v-10a4,4 0,0 1,4 -4z"/>
+  <path fill="#F4F4F5" d="M62,55h9a4,4 0,0 1,4 4v12a4,4 0,0 1,-4 4h-9a4,4 0,0 1,-4 -4v-12a4,4 0,0 1,4 -4z"/>
+</svg>

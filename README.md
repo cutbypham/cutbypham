@@ -65,34 +65,34 @@ i edit youtube videos for a living, and build tiny Windows / Chrome / Android to
   <tr>
     <td align="center" width="33%">
       <a href="https://github.com/cutbypham/tiny-home"><img src="https://raw.githubusercontent.com/cutbypham/tiny-home/main/docs/screenshot.png" width="130" alt="tiny-home"></a><br>
-      <a href="https://github.com/cutbypham/tiny-home"><strong>tiny-home</strong></a><br>
+      <a href="https://github.com/cutbypham/tiny-home"><img src="https://raw.githubusercontent.com/cutbypham/cutbypham/main/assets/icons/tiny-home.svg" width="18" align="absmiddle" alt=""> <strong>tiny-home</strong></a><br>
       <sub>minimalist home launcher</sub>
     </td>
     <td align="center" width="33%">
       <a href="https://github.com/cutbypham/tiny-photos"><img src="https://raw.githubusercontent.com/cutbypham/tiny-photos/main/assets/demo.jpg" width="130" alt="tiny-photos"></a><br>
-      <a href="https://github.com/cutbypham/tiny-photos"><strong>tiny-photos</strong></a><br>
+      <a href="https://github.com/cutbypham/tiny-photos"><img src="https://raw.githubusercontent.com/cutbypham/cutbypham/main/assets/icons/tiny-photos.svg" width="18" align="absmiddle" alt=""> <strong>tiny-photos</strong></a><br>
       <sub>fast local photo gallery</sub>
     </td>
     <td align="center" width="33%">
       <a href="https://github.com/cutbypham/tiny-music"><img src="https://raw.githubusercontent.com/cutbypham/tiny-music/main/docs/screenshot.png" width="130" alt="tiny-music"></a><br>
-      <a href="https://github.com/cutbypham/tiny-music"><strong>tiny-music</strong></a><br>
+      <a href="https://github.com/cutbypham/tiny-music"><img src="https://raw.githubusercontent.com/cutbypham/cutbypham/main/assets/icons/tiny-music.svg" width="18" align="absmiddle" alt=""> <strong>tiny-music</strong></a><br>
       <sub>pure-black OLED music player</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="33%">
       <a href="https://github.com/cutbypham/tiny-clock"><img src="https://raw.githubusercontent.com/cutbypham/tiny-clock/main/docs/screenshot.png" width="130" alt="tiny-clock"></a><br>
-      <a href="https://github.com/cutbypham/tiny-clock"><strong>tiny-clock</strong></a><br>
+      <a href="https://github.com/cutbypham/tiny-clock"><img src="https://raw.githubusercontent.com/cutbypham/cutbypham/main/assets/icons/tiny-clock.svg" width="18" align="absmiddle" alt=""> <strong>tiny-clock</strong></a><br>
       <sub>OLED alarm, countdown & timer</sub>
     </td>
     <td align="center" width="33%">
       <a href="https://github.com/cutbypham/tiny-memo"><img src="https://raw.githubusercontent.com/cutbypham/tiny-memo/main/assets/screenshot.jpg" width="130" alt="tiny-memo"></a><br>
-      <a href="https://github.com/cutbypham/tiny-memo"><strong>tiny-memo</strong></a><br>
+      <a href="https://github.com/cutbypham/tiny-memo"><img src="https://raw.githubusercontent.com/cutbypham/cutbypham/main/assets/icons/tiny-memo.svg" width="18" align="absmiddle" alt=""> <strong>tiny-memo</strong></a><br>
       <sub>offline voice memo recorder</sub>
     </td>
     <td align="center" width="33%">
       <a href="https://github.com/cutbypham/tiny-calc"><img src="https://raw.githubusercontent.com/cutbypham/tiny-calc/main/docs/screenshot.png" width="130" alt="tiny-calc"></a><br>
-      <a href="https://github.com/cutbypham/tiny-calc"><strong>tiny-calc</strong></a><br>
+      <a href="https://github.com/cutbypham/tiny-calc"><img src="https://raw.githubusercontent.com/cutbypham/cutbypham/main/assets/icons/tiny-calc.svg" width="18" align="absmiddle" alt=""> <strong>tiny-calc</strong></a><br>
       <sub>OLED calculator with history</sub>
     </td>
   </tr>

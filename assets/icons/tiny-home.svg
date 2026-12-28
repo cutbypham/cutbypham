@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72" width="64" height="64">
+  <rect x="18" y="18" width="72" height="72" rx="16" fill="#000000"/>
+  <path fill="#FFFFFF" fill-opacity="0.2" d="M34,30h6a4,4 0 0,1 4,4v6a4,4 0 0,1 -4,4h-6a4,4 0 0,1 -4,-4v-6a4,4 0 0,1 4,-4z"/>
+  <path fill="#FFFFFF" fill-opacity="0.3" d="M51,30h6a4,4 0 0,1 4,4v6a4,4 0 0,1 -4,4h-6a4,4 0 0,1 -4,-4v-6a4,4 0 0,1 4,-4z"/>
+  <path fill="#FFFFFF" fill-opacity="0.4" d="M68,30h6a4,4 0 0,1 4,4v6a4,4 0 0,1 -4,4h-6a4,4 0 0,1 -4,-4v-6a4,4 0 0,1 4,-4z"/>
+  <path fill="#FFFFFF" fill-opacity="0.3" d="M34,47h6a4,4 0 0,1 4,4v6a4,4 0 0,1 -4,4h-6a4,4 0 0,1 -4,-4v-6a4,4 0 0,1 4,-4z"/>
+  <path fill="#FFFFFF" fill-opacity="0.53" d="M51,47h6a4,4 0 0,1 4,4v6a4,4 0 0,1 -4,4h-6a4,4 0 0,1 -4,-4v-6a4,4 0 0,1 4,-4z"/>
+  <path fill="#FFFFFF" fill-opacity="0.8" d="M68,47h6a4,4 0 0,1 4,4v6a4,4 0 0,1 -4,4h-6a4,4 0 0,1 -4,-4v-6a4,4 0 0,1 4,-4z"/>
+  <path fill="#FFFFFF" fill-opacity="0.4" d="M34,64h6a4,4 0 0,1 4,4v6a4,4 0 0,1 -4,4h-6a4,4 0 0,1 -4,-4v-6a4,4 0 0,1 4,-4z"/>
+  <path fill="#FFFFFF" fill-opacity="0.8" d="M51,64h6a4,4 0 0,1 4,4v6a4,4 0 0,1 -4,4h-6a4,4 0 0,1 -4,-4v-6a4,4 0 0,1 4,-4z"/>
+  <path fill="#FFFFFF" d="M67.5,63.5h7a4.5,4.5 0 0,1 4.5,4.5v7a4.5,4.5 0 0,1 -4.5,4.5h-7a4.5,4.5 0 0,1 -4.5,-4.5v-7a4.5,4.5 0 0,1 4.5,-4.5z"/>
+</svg>

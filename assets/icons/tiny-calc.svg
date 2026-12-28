@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72" width="64" height="64">
+  <rect x="18" y="18" width="72" height="72" rx="16" fill="#000000"/>
+  <path fill="#FFFFFF" d="M34.5,39.7h14v3.6h-14zM39.7,34.5h3.6v14h-3.6z"/>
+  <path fill="#FFFFFF" d="M59.5,39.7h14v3.6h-14z"/>
+  <g transform="rotate(45 41.5 66.5)">
+    <path fill="#FFFFFF" d="M34.5,64.7h14v3.6h-14zM39.7,59.5h3.6v14h-3.6z"/>
+  </g>
+  <path fill="#FFFFFF" fill-rule="evenodd" d="M60.5,56h12a4.5,4.5 0,0 1,4.5 4.5v12a4.5,4.5 0,0 1,-4.5 4.5h-12a4.5,4.5 0,0 1,-4.5 -4.5v-12a4.5,4.5 0,0 1,4.5 -4.5zM60.5,61.8v3.1h12v-3.1zM60.5,68.1v3.1h12v-3.1z"/>
+</svg>
