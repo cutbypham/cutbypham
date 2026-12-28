@@ -17,7 +17,7 @@ i edit youtube videos for a living — and build tiny Windows / Chrome / Android
 | <img src="https://raw.githubusercontent.com/cutbypham/yblock/main/docs/screenshots/thumbnail-block.png" width="180" alt="yblock demo"> | [`yblock`](https://github.com/cutbypham/yblock) — chrome extension to block youtube channels, shorts & noise. |
 | <img src="https://raw.githubusercontent.com/cutbypham/intabox/main/docs/preview.png" width="180" alt="intabox demo"> | [`intabox`](https://github.com/cutbypham/intabox) — keep it simple, one tab. |
 | <img src="https://raw.githubusercontent.com/cutbypham/ShotRust/main/assets/shotrust-256.png" width="64" alt="ShotRust"> | [`ShotRust`](https://github.com/cutbypham/ShotRust) — fast windows fullscreen capture & quick annotation in rust. |
-| <img src="https://raw.githubusercontent.com/cutbypham/RustAudio/main/assets/rustaudio.png" width="64" alt="RustAudio"> | [`RustAudio`](https://github.com/cutbypham/RustAudio) — ultra-lightweight windows audio output switcher in rust. |
+| <img src="https://raw.githubusercontent.com/cutbypham/RustAudio/main/assets/demo-toast.png" width="180" alt="RustAudio demo"> | [`RustAudio`](https://github.com/cutbypham/RustAudio) — ultra-lightweight windows audio output switcher in rust. |
 
 **tiny android apps**
 
