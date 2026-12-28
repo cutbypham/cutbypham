@@ -12,36 +12,36 @@ i edit youtube videos for a living — and build tiny Windows / Chrome / Android
   <tr>
     <td align="center" width="50%">
       <a href="https://github.com/cutbypham/sfxlib"><img src="https://raw.githubusercontent.com/cutbypham/sfxlib/main/assets/demo.jpg" width="320" alt="sfxlib demo"></a><br>
-      <a href="https://github.com/cutbypham/sfxlib"><strong>sfxlib</strong></a><br>
+      <a href="https://github.com/cutbypham/sfxlib"><img src="https://raw.githubusercontent.com/cutbypham/sfxlib/main/assets/sfxlib.png" width="18" align="absmiddle" alt=""> <strong>sfxlib</strong></a><br>
       <sub>find the sound. drop the sound. move on.</sub>
     </td>
     <td align="center" width="50%">
       <a href="https://github.com/cutbypham/rustseek"><img src="https://raw.githubusercontent.com/cutbypham/rustseek/main/assets/demo.png" width="320" alt="rustseek demo"></a><br>
-      <a href="https://github.com/cutbypham/rustseek"><strong>rustseek</strong></a><br>
+      <a href="https://github.com/cutbypham/rustseek"><img src="https://raw.githubusercontent.com/cutbypham/rustseek/main/assets/logo.ico" width="18" align="absmiddle" alt=""> <strong>rustseek</strong></a><br>
       <sub>windows launcher in rust.</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
       <a href="https://github.com/cutbypham/rustdir"><img src="https://raw.githubusercontent.com/cutbypham/rustdir/main/assets/demo.png" width="320" alt="rustdir demo"></a><br>
-      <a href="https://github.com/cutbypham/rustdir"><strong>rustdir</strong></a><br>
+      <a href="https://github.com/cutbypham/rustdir"><img src="https://raw.githubusercontent.com/cutbypham/rustdir/main/assets/icon.png" width="18" align="absmiddle" alt=""> <strong>rustdir</strong></a><br>
       <sub>windows file manager in rust.</sub>
     </td>
     <td align="center" width="50%">
       <a href="https://github.com/cutbypham/rustspace"><img src="https://raw.githubusercontent.com/cutbypham/rustspace/main/assets/screenshot.png" width="320" alt="rustspace demo"></a><br>
-      <a href="https://github.com/cutbypham/rustspace"><strong>rustspace</strong></a><br>
+      <a href="https://github.com/cutbypham/rustspace"><img src="https://raw.githubusercontent.com/cutbypham/rustspace/main/assets/rustspace.png" width="18" align="absmiddle" alt=""> <strong>rustspace</strong></a><br>
       <sub>touchcursor in rust cuz the other one kept crashing.</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
       <a href="https://github.com/cutbypham/ShotRust"><img src="https://raw.githubusercontent.com/cutbypham/ShotRust/main/assets/demo.png" width="320" alt="ShotRust demo"></a><br>
-      <a href="https://github.com/cutbypham/ShotRust"><strong>ShotRust</strong></a><br>
+      <a href="https://github.com/cutbypham/ShotRust"><img src="https://raw.githubusercontent.com/cutbypham/ShotRust/main/assets/shotrust-256.png" width="18" align="absmiddle" alt=""> <strong>ShotRust</strong></a><br>
       <sub>fast screenshot & quick annotation in rust.</sub>
     </td>
     <td align="center" width="50%">
       <a href="https://github.com/cutbypham/RustAudio"><img src="https://raw.githubusercontent.com/cutbypham/RustAudio/main/assets/demo-toast.png" width="320" alt="RustAudio demo"></a><br>
-      <a href="https://github.com/cutbypham/RustAudio"><strong>RustAudio</strong></a><br>
+      <a href="https://github.com/cutbypham/RustAudio"><img src="https://raw.githubusercontent.com/cutbypham/RustAudio/main/assets/rustaudio.png" width="18" align="absmiddle" alt=""> <strong>RustAudio</strong></a><br>
       <sub>ultra-lightweight audio output switcher in rust.</sub>
     </td>
   </tr>
@@ -53,7 +53,7 @@ i edit youtube videos for a living — and build tiny Windows / Chrome / Android
     </td>
     <td align="center" width="50%">
       <a href="https://github.com/cutbypham/intabox"><img src="https://raw.githubusercontent.com/cutbypham/intabox/main/docs/preview.png" width="320" alt="intabox demo"></a><br>
-      <a href="https://github.com/cutbypham/intabox"><strong>intabox</strong></a><br>
+      <a href="https://github.com/cutbypham/intabox"><img src="https://raw.githubusercontent.com/cutbypham/intabox/main/public/images/intabox-icon128.png" width="18" align="absmiddle" alt=""> <strong>intabox</strong></a><br>
       <sub>keep it simple, one tab.</sub>
     </td>
   </tr>
