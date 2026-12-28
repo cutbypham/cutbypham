@@ -74,7 +74,7 @@ i edit youtube videos for a living, and build tiny Windows / Chrome / Android to
       <sub>fast local photo gallery</sub>
     </td>
     <td align="center" width="33%">
-      <a href="https://github.com/cutbypham/tiny-music"><img src="https://raw.githubusercontent.com/cutbypham/tiny-music/main/docs/screenshot.png" width="130" alt="tiny-music"></a><br>
+      <a href="https://github.com/cutbypham/tiny-music"><img src="https://raw.githubusercontent.com/cutbypham/tiny-music/main/docs/screenshot-v2.png" width="130" alt="tiny-music"></a><br>
       <a href="https://github.com/cutbypham/tiny-music"><img src="https://raw.githubusercontent.com/cutbypham/cutbypham/main/assets/icons/tiny-music.svg" width="18" align="absmiddle" alt=""> <strong>tiny-music</strong></a><br>
       <sub>pure-black OLED music player</sub>
     </td>
