@@ -1,4 +1,4 @@
-### hey, i'm thuan (cutbypham)
+### hey, i'm thuan
 
 i edit youtube videos for a living — and build tiny Windows / Chrome / Android tools when something annoys me enough.
 
