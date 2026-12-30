@@ -96,4 +96,10 @@ i edit youtube videos for a living, and build tiny Windows / Chrome / Android to
       <sub>OLED calculator with history</sub>
     </td>
   </tr>
+  <tr>
+    <td colspan="3" align="center">
+      <a href="https://github.com/cutbypham/tiny-cam"><img src="https://raw.githubusercontent.com/cutbypham/cutbypham/main/assets/icons/tiny-cam.svg" width="18" align="absmiddle" alt=""> <strong>tiny-cam</strong></a><br>
+      <sub>camera with real-time natural LUT</sub>
+    </td>
+  </tr>
 </table>
