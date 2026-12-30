@@ -52,7 +52,8 @@ i edit youtube videos for a living, and build tiny Windows / Chrome / Android to
   </tr>
 </table>
 
-### things i built
+### windows & chrome apps
+<sub>fast rust desktop tools & noise-killing extensions.</sub>
 
 <table>
   <tr>
