@@ -45,10 +45,16 @@ i edit youtube videos for a living, and build tiny Windows / Chrome / Android to
     </td>
   </tr>
   <tr>
-    <td colspan="3" align="center">
+    <td align="center" width="33%">
+      <a href="https://github.com/cutbypham/tiny-manga"><img src="https://raw.githubusercontent.com/cutbypham/tiny-manga/main/docs/screenshots/library.png" width="130" alt="tiny-manga"></a><br>
+      <a href="https://github.com/cutbypham/tiny-manga"><img src="https://raw.githubusercontent.com/cutbypham/cutbypham/main/assets/icons/tiny-manga.svg" width="18" align="absmiddle" alt=""> <strong>tiny-manga</strong></a><br>
+      <sub>5.85 MB · smaller than a single chapter.</sub>
+    </td>
+    <td align="center" width="33%">
       <a href="https://github.com/cutbypham/tiny-cam"><img src="https://raw.githubusercontent.com/cutbypham/cutbypham/main/assets/icons/tiny-cam.svg" width="18" align="absmiddle" alt=""> <strong>tiny-cam</strong></a><br>
       <sub>1.11 MB · smaller than one jpeg it takes.</sub>
     </td>
+    <td align="center" width="33%"></td>
   </tr>
 </table>
 
