@@ -2,8 +2,6 @@
 
 i edit youtube videos for a living, and build tiny Windows / Chrome / Android tools when something annoys me enough.
 
----
-
 ## tiny android apps
 *yes, most of these are smaller than a single file they open.*
 
