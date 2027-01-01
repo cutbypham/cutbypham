@@ -2,8 +2,6 @@
 
 i edit youtube videos for a living, and build tiny Windows / Chrome / Android tools when something annoys me enough.
 
-[portfolio](https://cutbypham.pages.dev) · [youtube](https://www.youtube.com/@tplog) · [awesome-davinci-resolve](https://github.com/cutbypham/awesome-davinci-resolve)
-
 ---
 
 ## tiny android apps
